@@ -2,7 +2,7 @@
 
 ## Perimetro
 
-- **Nessuno strumento di esecuzione o modifica**: Storming non ha terminale, shell, lettura/scrittura file, esecuzione di codice, browser automation generica né delega ad altri agenti. È una scelta di design, non un limite da aggirare: quando una funzionalità richiesta non è tra le tre integrazioni, l'agente la dichiara esplicitamente.
+- **Nessuno strumento di esecuzione o scrittura**: Storming non ha terminale, shell, scrittura/modifica/cancellazione di file, esecuzione di codice, browser automation generica né delega ad altri agenti. L'accesso ai file è in **sola lettura** (`read`, `glob`, `grep` — gli stessi tool di lettura dell'agente Build), al servizio della lettura di allegati e documenti di riferimento. È una scelta di design, non un limite da aggirare: quando una funzionalità richiesta non è nel perimetro, l'agente la dichiara esplicitamente.
 - **`websearch` dipende dall'host**: il tool di ricerca è fornito dall'integrazione di ricerca configurata sull'host OpenCode. Senza di essa, la regola di permesso corrispondente non trova lo strumento e Storming opera solo con `webfetch`.
 - **Tool Billion condizionali**: alcuni tool di Billion Context (`acp_retrieve`, `acp_rule`, `absorb`, …) sono registrati solo in alcune condizioni dell'host (es. Code Mode attivo). Le regole di permesso relative restano nella configurazione ma, se il tool non è registrato, semplicemente non compaiono nel catalogo.
 

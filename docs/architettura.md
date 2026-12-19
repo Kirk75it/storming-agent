@@ -55,6 +55,36 @@ Billion e Brain restano indipendenti e complementari: Billion gestisce la contin
 
 Brain Archive, in particolare, è progettato per essere **collaboratore attivo**, non archivio passivo: il prompt richiede il retrieval iniziale, la proposta spontanea di collegamenti (`brain_link`), il confronto continuo tra informazioni nuove e archiviate, e il rispetto degli stati epistemici (osservato / verificato / inferito / ipotesi / contestato). Le nuove memorie non sono scritte direttamente dall'agente durante la conversazione: nascono dal ciclo di riflessione/consolidamento automatico del plugin a fine sessione, e il prompt chiede a Storming di rendere esplicite e strutturate le idee perché la riflessione possa consolidarle.
 
+### File — sola lettura
+
+Oltre alle tre integrazioni, Storming dispone degli stessi tool di **lettura** dell'agente Build, per leggere allegati e documenti di riferimento: `read` (file o directory), `glob` (ricerca di percorsi), `grep` (ricerca di contenuti). Le regole corrispondenti:
+
+```yaml
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  # Ripristina la protezione .env di Build dopo l'allow ampio (last-match-wins):
+  # il layer globale le pone prima delle regole di questo agente e verrebbe
+  # altrimenti sopraffatto.
+  - action: read
+    resource: "*.env"
+    effect: ask
+  - action: read
+    resource: "*.env.*"
+    effect: ask
+  - action: read
+    resource: "*.env.example"
+    effect: allow
+```
+
+Le ultime tre regole ripristinano per l'agente la protezione `.env` definita dal layer globale dell'host (`ask` sui file `.env`, `allow` su `.env.example`): con la semantica last-match-wins l'allow ampio `read:*` la sopraffarebbe, e senza di esse Storming perderebbe silenziosamente una protezione che Build ha. Scrittura, modifica, cancellazione e terminale restano negati da `deny *:*`: la lettura è al servizio dell'esplorazione (allegati, note, codice come materiale da leggere e citare), non dell'editing.
+
 ## Ciclo di esplorazione
 
 Il prompt definisce un ciclo in cinque fasi:
