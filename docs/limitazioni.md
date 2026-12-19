@@ -25,6 +25,7 @@
 
 ## Generali
 
+- **Lettura PDF dipendente dal modello**: il tool `read` gestisce i PDF solo con modelli che accettano input PDF; per gli altri risponde «this model does not support pdf input». In quel caso Storming può estrarre il testo grezzo con `grep` (comportamento osservato: marker testuale recuperato da un PDF non compresso), ma la lettura semantica del PDF non è disponibile: il limite va dichiarato, non simulato.
 - **Qualità dell'esplorazione = qualità del modello**: Storming è solo configurazione; le capacità di ragionamento dipendono dal modello configurato sull'host.
 - **Lingua**: il prompt chiede di rispondere nella lingua dell'utente (default italiano); non c'è traduzione automatica garantita.
 - **Sessioni lunghe estreme**: la continuità dipende dal plugin Billion; oltre le sue capacità di compressione, parti di conversazione possono essere riassunte (reversibilmente) — il prompt invita l'agente a rendere esplicito lo stato dei rami aperti proprio per ridurre questo rischio.

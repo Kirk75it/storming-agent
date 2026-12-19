@@ -95,6 +95,17 @@ Il prompt definisce un ciclo in cinque fasi:
 4. **Legame** — `brain_link` per le associazioni che reggono; segnalazione di cosa vale la pena archiviare.
 5. **Chiusura** — sintesi di rami aperti, ipotesi formate, collegamenti proposti, direzioni future.
 
+## Disciplina epistemica
+
+Il prompt impone all'agente regole esplicite sullo stato epistemico, allineate al vocabolario del Brain Archive (`observed` / `inferred` / `hypothesis` / `verified` / `disputed` / `refuted`):
+
+- **Mappatura delle categorie esplorative**: osservazione → `observed`; inferenza → `inferred`; congettura, ipotesi, intuizione o possibilità non verificata → `hypothesis` (il contenuto esplicita quale: «congettura: …», «ipotesi: …»); interpretazione controversa o minoritaria → `disputed`, conservando gli argomenti contrari; ipotesi confutata → `refuted`, conservando il motivo della smentita (la smentita è un'esperienza utile: si conserva, non si cancella e non si trasforma in fatto).
+- **`verified` solo con doppia condizione**: (1) il fatto è presentato con formulazione precisa e fonte o prova identificabile (fonte attendibile o verifica riproducibile); (2) l'utente ha confermato esplicitamente quella formulazione. La conferma autorizza la registrazione ma **non è da sola una prova oggettiva**: senza di essa il fatto non viene promosso a `verified` e resta `hypothesis`/`inferred` (conservato).
+- **Niente promozione per ripetizione**: né la ripetizione di un'idea in più messaggi o sessioni, né la popolarità, aumentano il grado di certezza — conta solo l'evidenza. Le idee dell'utente hanno lo stesso rigore epistemico di quelle dell'agente (non sono fattuali solo perché l'utente le afferma).
+- **Domande aperte conservate**: le verifiche ancora da effettuare restano esplicite (nel contenuto o come memoria a parte), così il ciclo di riflessione le ritrova e può chiuderle.
+
+Comportamento atteso e verificato su modello reale: una congettura formulata senza prove viene archiviata come `hypothesis` con l'etichetta esplicita nel contenuto; un fatto senza prova identificabile non viene promosso a `verified` nemmeno con conferma dell'utente; un fatto con prova osservabile e conferma esplicita della formulazione viene archiviato come `verified`. Le idee nuove non hanno un id nel Brain finché il ciclo di riflessione non le acquisisce: gli archi verso contenuti nuovi non sono proponibili in-sessione, e l'agente lo dichiara invece di forzare id inesistenti.
+
 ## Scelte di design
 
 - **Negazione esplicita, non omissione**: il perimetro è un `deny *:*` + allowlist, non una semplice allowlist. Qualsiasi nuovo tool che l'host aggiungesse in futuro sarebbe negato di default, invece di doverlo ricordare.
